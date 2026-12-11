@@ -17,9 +17,9 @@ DLMS adalah aplikasi web perpustakaan untuk koleksi buku fisik. **Anggota** menc
 | Nama | NIM | Peran tim | Concept yang dimiliki |
 |---|---|---|---|
 | Fino Teguh Y | 5803025003 | ` Project lead` | ` Catalog` |
-| Bendictus Rendra A.P.P | 5803025019 | Backend lead` | ` Reservation` |
+| Bendictus Rendra A.P.P | 5803025019 |  `Backend lead` | ` Reservation` |
 | Yovan Budianto T | 5803025020 | `Design lead` | ` Verification` |
-| Zagar Nasrullah | 5803025048 | Frontend lead` | `Circulation` |
+| Zagar Nasrullah | 5803025048 |  `Frontend lead` | `Circulation` |
 
 Peran tim yang tersedia: Project lead, Design lead, Backend lead, Frontend lead (backend dan frontend lead sekaligus memegang QA & DevOps). Setiap anggota memiliki minimal satu concept: Catalog, Ebook, Circulation, Reservation, Review, ReadingList, Verification, atau Identity & Session.
 
