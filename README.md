@@ -7,7 +7,7 @@ DLMS adalah aplikasi web perpustakaan untuk koleksi buku fisik. **Anggota** menc
 | Bagian | URL |
 |---|---|
 | Frontend (Next.js) | `https://libverse-project.vercel.app/` |
-| Dokumentasi API (OpenAPI) | `<URL API>/docs` |
+| Dokumentasi API (OpenAPI) | `https://libverse-project.vercel.app/` |
 | Health check | `<URL API>/healthz` |
 
 ## Anggota Tim
