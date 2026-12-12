@@ -29,17 +29,31 @@ Concept dalam aplikasi ini: **Catalog, Ebook, Circulation, Reservation, Review, 
 
 ```
 /backend    Go REST API
-  cmd/api              entry point server HTTP
-  cmd/seed             pengisi data demo
-  internal/concepts/   satu package per concept: catalog, circulation, reservation,
-                       review, readinglist, identity, session, verification, ebook (tidak saling import)
-  internal/syncs/      satu-satunya tempat concept digabungkan (sinkronisasi)
-  internal/api/        handler HTTP yang tipis, middleware, validasi input
-  internal/db/         koneksi PostgreSQL dan migrasi otomatis
-  migrations/          migrasi goose (00001–00007)
-/frontend   Next.js App Router + TypeScript (lapisan tampilan saja)
+  cmd/api                entry point server HTTP & background worker ExpireStaleHolds
+  cmd/seed               pengisi data demo
+  internal/concepts/     satu package per concept: catalog, circulation, reservation,
+                         review, readinglist, identity, session, verification, ebook (tidak saling import)
+  internal/syncs/        satu-satunya tempat concept digabungkan (sinkronisasi) + unit test
+  internal/api/          handler HTTP yang tipis, middleware (auth, CSRF, role, rate limit), validasi input
+  internal/db/           koneksi PostgreSQL (pgx/v5) dan migrasi otomatis
+  internal/integrations/ notifikasi log (LogNotifier)
+  migrations/            migrasi goose tertanam (00001–00008)
+/frontend   Next.js App Router + TypeScript (lapisan tampilan & proxy /api/v1)
+  src/app/               halaman publik, anggota, petugas, dan admin
+  src/components/        komponen UI (AppShell floating navbar, BookCard, BookCover, FolioOrnaments, EbookPanel)
+  src/lib/               klien API, auth/theme/i18n context, skema validasi Zod
+  public/covers/         aset sampul buku lokal & pdf.worker.min.mjs
 /docs       dokumen desain dan teknis
-docker-compose.yml     menjalankan database, API, dan frontend sekaligus
+  erd.md, erd/           diagram ERD per concept & data dictionary
+  openapi.yaml           kontrak API OpenAPI 3
+  part-a.md              Part A: Problem and Values (VSD)
+  part-b.md, wireframes/ Part B: Functional Design & 8 ekspor wireframe lo-fi Figma
+  permissions.md         tabel hak akses lengkap (C3)
+  architecture.md        diagram arsitektur sistem & deployment (C2)
+  weekly.md              log mingguan tim
+DESIGN.md                arah desain visual (Sunlit Folio / Midnight Studio)
+Dockerfile               image Docker backend untuk deployment cloud
+docker-compose.yml       menjalankan PostgreSQL, API, dan frontend sekaligus secara lokal
 ```
 
 ## Menjalankan Secara Lokal
@@ -214,8 +228,8 @@ Semua pemeriksaan hak akses dilakukan di API Go, bukan hanya dengan menyembunyik
 | Arah desain visual / style guide (C6) | [`DESIGN.md`](DESIGN.md) | ✔ (pindahkan ke `/docs` bila perlu) |
 | Part A: Problem and Values | [`docs/part-a.md`](docs/part-a.md) | ✔ |
 | Part B: Functional Design (concept, sync, site map, user flow, wireframe) | [`docs/part-b.md`](docs/part-b.md) | ✔ |
-| Tabel hak akses lengkap (C3) | `docs/permissions.md` | `TODO` |
-| Diagram arsitektur (C2) | `docs/architecture.md` | `TODO` |
+| Tabel hak akses lengkap (C3) | [`docs/permissions.md`](docs/permissions.md) | ✔ |
+| Diagram arsitektur (C2) | [`docs/architecture.md`](docs/architecture.md) | ✔ |
 | Laporan usability test D1 dan D2, VSD revisit D3 | `docs/usability.md` | `TODO` |
-| Log mingguan | `docs/weekly.md` | `TODO` |
+| Log mingguan | [`docs/weekly.md`](docs/weekly.md) | ✔ |
 | Log penggunaan AI dan AI Use Report (Part E) | `docs/ai-log.md`, `docs/ai-use-report.md` | `TODO` |
