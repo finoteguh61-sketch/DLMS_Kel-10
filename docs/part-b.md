@@ -141,73 +141,32 @@ flowchart LR
 
 ## 5. Wireframe (Lo-Fi)
 
-Desain wireframe lo-fi lengkap kelompok kami tersedia di Figma:
+Desain wireframe lo-fi lengkap kelompok kami (24 layar mencakup Autentikasi, Anggota, Petugas, dan Admin) tersedia di Figma:
 
 - **Figma Lo-Fi Wireframe:** [Digital Library — Lo-Fi Wireframe (Figma)](https://www.figma.com/design/ovWo4xOiRj9ueQ3CzDgmmD/Digital-Libary?node-id=0-1&t=kyuLDqu5hFdxDws4-1)
 
-### Ringkasan Struktur Layout Layar Utama
+Berikut cuplikan 8 layar utama yang diekspor langsung dari file Figma tim:
 
-Berikut rangkuman tata letak layar inti yang menjadi dasar implementasi frontend:
+### 5.1 Autentikasi (Login)
+![Lo-Fi Login](wireframes/01-login.png)
 
-#### A. Beranda Publik (`/`)
-```text
-+----------------------------------------------------------------------+
-| [DLMS]   Beranda | Katalog | Fitur | Alur | Koleksi   [ID][☾] [Masuk]|  <- Floating Navbar
-+----------------------------------------------------------------------+
-|  Headline & Subheadline          |  [Etalase Rak Langsung]           |
-|  [ Search Bar + Cari Katalog ]   |  +--------+  Status & Rating      |
-|  Topik: [Tag 1] [Tag 2] [Tag 3]  |  | Cover  |  Judul & Penulis      |
-|  [Jelajahi Katalog] [Daftar]     |  +--------+  [Periksa edisi ini]  |
-|                                  |  [01] [02] [03] [04] [05]         |
-+----------------------------------------------------------------------+
-|  [Band Gelap] Ruang Kerja Interaktif: [Katalog] [Sirkulasi] [Peran]  |
-+----------------------------------------------------------------------+
-|  Aturan Sirkulasi (Sticky)       |  Kartu Fitur (Antrean/List/Review)|
-+----------------------------------------------------------------------+
-|  Koleksi Pilihan: [Spotlight Book] + Grid 3 Kolom Kartu Buku         |
-+----------------------------------------------------------------------+
-```
+### 5.2 Anggota — Beranda
+![Lo-Fi User Beranda](wireframes/02-user-beranda.png)
 
-#### B. Katalog Buku (`/catalog`)
-```text
-+----------------------------------------------------------------------+
-|  [ Cari judul, penulis, ISBN, nomor panggil... ]          [ Cari ]   |
-|  Filter: [Semua] [Tersedia] [Ada E-book]   Urutkan: [Terbaru v]      |
-|  Topik:  [Tag A] [Tag B] [Tag C] [Reset]                             |
-+----------------------------------------------------------------------+
-|  +-----------------+  +-----------------+  +-----------------+       |
-|  | [Cvr] Status    |  | [Cvr] Status    |  | [Cvr] Status    |       |
-|  | Judul & Penulis |  | Judul & Penulis |  | Judul & Penulis |       |
-|  | Rating | Detail |  | Rating | Detail |  | Rating | Detail |       |
-|  +-----------------+  +-----------------+  +-----------------+       |
-|                        [ < Prev ]  1 / N  [ Next > ]                 |
-+----------------------------------------------------------------------+
-```
+### 5.3 Anggota — Katalog Buku
+![Lo-Fi User Katalog Buku](wireframes/03-user-katalog.png)
 
-#### C. Detail Buku (`/catalog/[id]`)
-```text
-+----------------------------------------------------------------------+
-|  <- Kembali ke Katalog                                               |
-|  +-------------+   [Status Stok] [E-book]                            |
-|  |   Cover     |   Judul Buku                                        |
-|  |   (2:3)     |   Penulis · Penerbit · Tahun · ISBN · Call Number   |
-|  +-------------+   Deskripsi ringkas buku                            |
-|                    [ Ajukan Pinjam / Antre ] [ Baca E-book ] [+List] |
-+----------------------------------------------------------------------+
-|  Ulasan Pembaca (Rating 1-5) + Form Ulasan (khusus yang pernah pinjam)|
-+----------------------------------------------------------------------+
-```
+### 5.4 Anggota — Detail Buku
+![Lo-Fi User Detail Buku](wireframes/04-user-detail-buku.png)
 
-#### D. Meja Petugas (`/librarian`)
-```text
-+----------------------------------------------------------------------+
-|  Meja Petugas   [Tab: Antrean Serah Terima] [Pinjaman Aktif] [Buku]  |
-+----------------------------------------------------------------------+
-|  [ Cari nama anggota / judul buku ]                                  |
-|  +----------------------------------------------------------------+  |
-|  | Judul Buku | Peminjam | Status | [Konfirmasi Serah] [Tolak]    |  |
-|  +----------------------------------------------------------------+  |
-|  | Judul Buku | Peminjam | Aktif  | [Proses Kembali] [Insiden]    |  |
-|  +----------------------------------------------------------------+  |
-+----------------------------------------------------------------------+
-```
+### 5.5 Anggota — Pinjaman Saya
+![Lo-Fi User Pinjaman Saya](wireframes/05-user-pinjaman.png)
+
+### 5.6 Anggota — Baca E-book
+![Lo-Fi User Baca Buku](wireframes/06-user-baca-buku.png)
+
+### 5.7 Petugas — Meja Sirkulasi
+![Lo-Fi Petugas Sirkulasi](wireframes/07-petugas-sirkulasi.png)
+
+### 5.8 Admin — Laporan Sirkulasi
+![Lo-Fi Admin Laporan](wireframes/08-admin-laporan.png)
