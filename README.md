@@ -212,8 +212,8 @@ Semua pemeriksaan hak akses dilakukan di API Go, bukan hanya dengan menyembunyik
 | Data model: ERD per concept dan data dictionary (B7, C4) | [`docs/erd.md`](docs/erd.md) | ✔ |
 | Kontrak API OpenAPI 3 (C5) | [`docs/openapi.yaml`](docs/openapi.yaml) | ✔ |
 | Arah desain visual / style guide (C6) | [`DESIGN.md`](DESIGN.md) | ✔ (pindahkan ke `/docs` bila perlu) |
-| Part A: Problem and Values | `docs/part-a.md` | `TODO` |
-| Part B: Functional Design (concept, sync, site map, user flow, wireframe) | `docs/part-b.md` | `TODO` |
+| Part A: Problem and Values | [`docs/part-a.md`](docs/part-a.md) | ✔ |
+| Part B: Functional Design (concept, sync, site map, user flow, wireframe) | [`docs/part-b.md`](docs/part-b.md) | ✔ |
 | Tabel hak akses lengkap (C3) | `docs/permissions.md` | `TODO` |
 | Diagram arsitektur (C2) | `docs/architecture.md` | `TODO` |
 | Laporan usability test D1 dan D2, VSD revisit D3 | `docs/usability.md` | `TODO` |
