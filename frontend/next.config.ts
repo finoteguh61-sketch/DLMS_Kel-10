@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
         source: "/docs/:path*",
         destination: `${apiInternalUrl}/docs/:path*`,
       },
+      {
+        source: "/healthz",
+        destination: `${apiInternalUrl}/healthz`,
+      },
     ];
   },
 };
