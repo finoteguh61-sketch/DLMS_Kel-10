@@ -16,7 +16,7 @@ flowchart LR
 
     subgraph Frontend["Lapisan Presentasi (frontend/)"]
         Next --> UI["Halaman & Komponen UI\n(AppShell, Catalog, Reader, Staff Desk)"]
-        Next --> Proxy["Next.js Rewrite Proxy\n/api/v1/* & /docs/*"]
+        Next --> Proxy["Next.js Rewrite Proxy\n/api/v1/*, /docs/*, /healthz"]
     end
 
     Proxy -->|HTTP/HTTPS ke API_INTERNAL_URL| MW["API Layer (internal/api)\nchi Router + CORS + Rate Limit + Auth/CSRF"]
@@ -106,8 +106,8 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    Browser["Browser Pengguna"] -->|HTTPS| Vercel["Vercel (Frontend Next.js)\nRoot Directory: frontend"]
-    Vercel -->|Rewrite /api/v1/* ke API_INTERNAL_URL| API["Cloud Container (Backend Go)\nbackend/Dockerfile · Port 8080\nFRONTEND_ORIGIN, COOKIE_SECURE=true, TRUST_PROXY=true"]
+    Browser["Browser Pengguna"] -->|HTTPS| Vercel["Vercel (Frontend Next.js)\nlibverse-project.vercel.app"]
+    Vercel -->|Rewrite /api/v1/* ke API_INTERNAL_URL| API["Fly.io Container (Backend Go)\ndlms-kel10-api.fly.dev · Port 8080\nFRONTEND_ORIGIN, COOKIE_SECURE=true, TRUST_PROXY=true"]
     API --> Store[("Data Store\nPostgreSQL / Memory Mode")]
 ```
 

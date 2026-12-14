@@ -8,7 +8,7 @@ ERD diturunkan dari *state* setiap concept. Setiap tabel milik tepat satu concep
 
 | Concept | Tabel | Relasi di dalam concept |
 |---|---|---|
-| Identity & Session (autentikasi) | `users`, `sessions` | users 1 — N sessions |
+| Identity & Session (autentikasi) | `users`, `password_resets`, `sessions` | users 1 — N sessions; users 1 — N password_resets |
 | Catalog | `books`, `tags`, `book_tags` | books N — N tags lewat tabel penghubung `book_tags` |
 | Circulation | `loans` | — |
 | Reservation | `reservations` | — |
@@ -41,6 +41,7 @@ Garis putus-putus (`..`) pada Mermaid = reference by ID.
 ```mermaid
 erDiagram
     users ||--o{ sessions : "memiliki"
+    users ||--o{ password_resets : "token reset"
     users ||..o{ loans : "reference by ID"
     users ||..o{ reservations : "reference by ID"
     users ||..o{ reviews : "reference by ID"
@@ -72,6 +73,14 @@ erDiagram
         TEXT csrf_token
         TIMESTAMPTZ expires_at
         TIMESTAMPTZ revoked_at "nullable"
+        TIMESTAMPTZ created_at
+    }
+    password_resets {
+        UUID id PK
+        UUID user_id FK
+        TEXT token_hash UK
+        TIMESTAMPTZ expires_at
+        TIMESTAMPTZ used_at "nullable"
         TIMESTAMPTZ created_at
     }
     books {

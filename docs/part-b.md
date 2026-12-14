@@ -31,7 +31,7 @@ Seluruh aturan lintas-concept dikoordinasikan di `backend/internal/syncs/`.
 | Kelompok | Sync Method | Concept Terlibat | Aturan & Koordinasi |
 |---|---|---|---|
 | **Autentikasi & Akun** | `RegisterUser` | Identity, Verification, Session | Mendaftarkan akun `member`, memvalidasi & menyimpan foto KTP/KTM (unik per nomor identitas), lalu membuat sesi login pertama |
-| | `LoginUser` / `LogoutUser` | Identity, Session | Memverifikasi password (`bcrypt`) lalu membuat atau mencabut sesi |
+| | `LoginUser` / `LogoutUser` | Identity, Session | Memverifikasi password (`Argon2id`) lalu membuat atau mencabut sesi |
 | | `ChangePassword` / `ResetPassword` | Identity, Session | Memperbarui kata sandi lalu mencabut semua sesi lama milik pengguna tersebut |
 | | `SetUserStatus` | Identity, Session | Menonaktifkan akun sekaligus mencabut seluruh sesi aktifnya |
 | **Verifikasi Identitas** | `ReviewVerification` | Identity, Verification | Hanya `librarian`/`admin`; menyetujui atau menolak KTP/KTM (alasan wajib saat menolak) |

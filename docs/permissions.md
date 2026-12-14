@@ -115,7 +115,7 @@ Keterangan simbol: **✔** = diizinkan | **✔*** = diizinkan dengan syarat kepe
 | `POST` | `/api/v1/lists` | — | ✔* | ✔* | ✔ | ✔ | Anggota hanya pribadi; `is_public=true` khusus staf |
 | `GET` | `/api/v1/lists/{id}` | — | ✔* | ✔* | ✔* | ✔* | Pemilik daftar atau daftar publik staf |
 | `PATCH` | `/api/v1/lists/{id}` | — | ✔* | ✔* | ✔* | ✔* | Hanya pemilik; publikasi tetap khusus staf |
-| `DELETE` | `/api/v1/lists/{id}` | — | ✔* | ✔* | ✔* | ✔* | Hanya pemilik daftar |
+| `DELETE` | `/api/v1/lists/{id}` | — | ✔* | ✔* | ✔* | ✔ | Pemilik daftar atau admin |
 | `POST` | `/api/v1/lists/{id}/items` | — | ✔* | ✔* | ✔* | ✔* | Tambah buku + catatan (hanya pemilik daftar) |
 | `DELETE` | `/api/v1/lists/{id}/items/{bookId}` | — | ✔* | ✔* | ✔* | ✔* | Hapus buku dari daftar (hanya pemilik daftar) |
 

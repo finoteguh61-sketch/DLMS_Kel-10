@@ -23,6 +23,7 @@ coverage/
 
 # Archives & AI agent workspace
 *.zip
+*.docx
 .agents/
 
 # Logs

@@ -10,12 +10,9 @@
 | **Yovan Budianto T** | 5803025020 | Design Lead | Concept `Verification`, wireframe lo-fi Figma, arah visual `DESIGN.md`, alur KTP/KTM |
 | **Zagar Nasrullah** | 5803025048 | Frontend Lead (QA & DevOps) | Concept `Circulation`, antarmuka Next.js, komponen interaktif, responsivitas mobile |
 
-*(Catatan: tanggal tiap minggu ditandai `[Sesuaikan tanggal]` bila perlu diselaraskan dengan jadwal kalender perkuliahan.)*
-
 ---
 
 ## Minggu 1 — Perumusan Masalah, Nilai (VSD), & Wireframe Lo-Fi
-**Periode:** `[Minggu 1 — Sesuaikan tanggal]`
 
 ### Pekerjaan Selesai
 - **Fino Teguh Y:** Menyusun rumusan masalah, batasan ruang lingkup, pembagian peran/concept tim, dan struktur repository awal (`backend/`, `frontend/`, `docs/`).
@@ -30,7 +27,6 @@
 ---
 
 ## Minggu 2 — Data Model (ERD), Kontrak API, & Sirkulasi Inti
-**Periode:** `[Minggu 2 — Sesuaikan tanggal]`
 
 ### Pekerjaan Selesai
 - **Fino Teguh Y:** Membangun concept `Catalog` (`books`, `tags`, `book_tags`), fitur pencarian & filter katalog, serta menyusun dokumentasi `docs/erd.md` dan `docs/openapi.yaml`.
@@ -45,7 +41,6 @@
 ---
 
 ## Minggu 3 — Verifikasi KTP/KTM, Antrean Reservasi 48 Jam, & Meja Petugas
-**Periode:** `[Minggu 3 — Sesuaikan tanggal]`
 
 ### Pekerjaan Selesai
 - **Fino Teguh Y:** Mengintegrasikan alur persetujuan serah terima fisik dan pengembalian buku dengan pembaruan stok katalog (`DecrementAvailable` / `IncrementAvailable`) serta seeder demo (`cmd/seed`).
@@ -60,7 +55,6 @@
 ---
 
 ## Minggu 4 — E-book PDF, Ulasan Terverifikasi, Daftar Bacaan, & Laporan Admin
-**Periode:** `[Minggu 4 — Sesuaikan tanggal]`
 
 ### Pekerjaan Selesai
 - **Fino Teguh Y:** Membangun dukungan e-book (`00006_ebooks.sql`, upload/hapus PDF maks. 15 MB, filter `Ada e-book` di katalog) dan memastikan `DeleteBook` membersihkan seluruh referensi lintas-concept secara aman.
@@ -75,7 +69,6 @@
 ---
 
 ## Minggu 5 — Peningkatan UI Frontend, Floating Navbar, & Animasi
-**Periode:** `[Minggu 5 — Sesuaikan tanggal]`
 
 ### Pekerjaan Selesai
 - **Fino Teguh Y:** Memverifikasi build produksi (`tsc --noEmit`, `eslint`, `next build --webpack`) dan kesesuaian seluruh fitur dengan pedoman desain `DESIGN.md`.
@@ -89,14 +82,14 @@
 
 ---
 
-## Minggu 6 — Deployment Cloud, Pembersihan Git, & Dokumentasi Lengkap
-**Periode:** `10–12 Desember 2026`
+## Minggu 6 — Deployment Cloud, Pengujian Otomatis, & Dokumentasi Lengkap
+**Periode:** `10–14 Desember 2026`
 
 ### Pekerjaan Selesai
-- **Fino Teguh Y:** Merapikan `.gitignore` dan membersihkan riwayat Git dari folder `.agents/` & cache build (ukuran push turun dari `233,30 MiB` / `HTTP 413` menjadi `6,71 MiB`), men-deploy Frontend ke Vercel, menormalkan trailing slash `API_INTERNAL_URL`, serta mengoordinasikan integrasi akhir repo.
-- **Bendictus Rendra A.P.P:** Memverifikasi konfigurasi environment production (`COOKIE_SECURE=true`, `TRUST_PROXY=true`, `FRONTEND_ORIGIN`, `DATABASE_URL`), serta menyusun matriks hak akses lengkap (`docs/permissions.md`) dan diagram arsitektur (`docs/architecture.md`).
-- **Yovan Budianto T:** Mengekspor 8 layar utama wireframe lo-fi dari Figma ke `docs/wireframes/` dan melengkapi dokumentasi `docs/part-a.md` serta `docs/part-b.md`.
-- **Zagar Nasrullah:** Menguji tampilan live di Vercel (mode terang/gelap, responsivitas mobile, navigasi) serta memperbarui status dokumen dan struktur repo di `README.md`.
+- **Fino Teguh Y:** Merapikan `.gitignore` dan membersihkan riwayat Git dari folder `.agents/` & cache build (ukuran push turun dari `233,30 MiB` / `HTTP 413` menjadi `6,71 MiB`), men-deploy Frontend ke Vercel (`libverse-project.vercel.app`) dan Backend Go ke Fly.io (`dlms-kel10-api.fly.dev`), menormalkan `API_INTERNAL_URL`, serta menyusun GitHub Actions CI (`.github/workflows/ci.yml`).
+- **Bendictus Rendra A.P.P:** Memverifikasi konfigurasi environment production (`COOKIE_SECURE=true`, `TRUST_PROXY=true`, `FRONTEND_ORIGIN`, `DATABASE_URL`), menambahkan unit test untuk 9 concept dan HTTP handler test (`internal/api/server_test.go`) hingga coverage mencapai `62.0%` (concept+sync) dan `76.2%` (API handler), serta menyusun `docs/permissions.md` dan `docs/architecture.md`.
+- **Yovan Budianto T:** Mengekspor 8 layar utama wireframe lo-fi dari Figma ke `docs/wireframes/`, melengkapi `docs/part-a.md`, `docs/part-b.md`, serta menyusun laporan usability & VSD revisit (`docs/usability.md`).
+- **Zagar Nasrullah:** Menguji tampilan live di Vercel (mode terang/gelap, responsivitas mobile, navigasi), melengkapi `docs/ai-log.md` dan `docs/ai-use-report.md`, serta memperbarui status dokumen dan Live URL di `README.md`.
 
 ### Kendala & Solusi
 - **Kendala 1:** Push ke `git-eng.ukwms.ac.id` gagal dengan `HTTP 413 Payload Too Large` karena 2 commit lama masih menyimpan 23.370 objek (`233 MiB`).

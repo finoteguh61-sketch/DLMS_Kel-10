@@ -13,7 +13,7 @@ Pengujian tahap pertama dilakukan pada prototipe wireframe lo-fi Figma dan tampi
 
 - **Metode:** *Moderated think-aloud testing* (15–20 menit per partisipan)
 - **Jumlah partisipan:** 5 orang (3 mahasiswa sebagai calon anggota, 1 staf/asisten lab sebagai simulasi petugas, 1 mahasiswa sebagai pengunjung baru)
-- **Waktu pelaksanaan:** Minggu 2–3 pengembangan *(sesuaikan tanggal spesifik bila diperlukan)*
+- **Waktu pelaksanaan:** Minggu 2–3 pengembangan
 
 ### 2. Skenario Tugas (Task List)
 | Kode | Peran | Skenario Tugas | Kriteria Berhasil |
