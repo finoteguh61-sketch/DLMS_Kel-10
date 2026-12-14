@@ -158,14 +158,19 @@ npm run build
 
 ### Ringkasan Coverage Terbaru
 
-Diukur 10 Desember 2026 (statement coverage, `go test -coverpkg`):
+Diukur 14 Desember 2026 (statement coverage, `go test -coverpkg`):
 
 | Lapisan | Coverage | Target |
 |---|---|---|
-| Concept + sync (`internal/concepts/...`, `internal/syncs`) | **45.8%** | 60% (M3), 80% (M6) |
-| API handler (`internal/api`) | **0%** | 70% (M6) |
+| Concept + sync (`internal/concepts/...`, `internal/syncs`) | **62.0%** | 60% (M3) ✔, 80% (M6 — butuh integration test PostgreSQL untuk `pg_store.go`) |
+| API handler (`internal/api`) | **76.2%** | 70% (M6) ✔ |
 
-Test yang ada saat ini adalah 15 test sync: 8 di `backend/internal/syncs/holds_test.go` (reservasi, kedaluwarsa hold, buku hilang, restock, hapus buku, larangan staf meminjam, laporan, pencarian riwayat) 4 di `verification_test.go` (validasi KTP/KTM saat daftar, anggota belum terverifikasi tidak bisa meminjam, penolakan dan unggah ulang, ganti password mencabut sesi lain), 2 di `ebook_review_test.go` (rating hanya dari peminjam; akses, filter, dan pembersihan e-book), dan 1 di `readinglist_test.go` (hanya petugas/admin yang bisa mempublikasikan daftar bacaan). **Belum ada:** unit test per concept (minimal 5 per concept), integration test HTTP dengan PostgreSQL, end-to-end test Playwright, dan workflow CI GitHub Actions.
+Test yang ada saat ini meliputi:
+- **Unit test per concept** (minimal 5 test di setiap 9 package `backend/internal/concepts/*`: `catalog`, `circulation`, `ebook`, `identity`, `readinglist`, `reservation`, `review`, `session`, `verification`).
+- **Test sync** di `backend/internal/syncs/*_test.go` (`holds_test.go`, `verification_test.go`, `ebook_review_test.go`, `readinglist_test.go`, `password_reset_test.go`).
+- **HTTP handler test** di `backend/internal/api/server_test.go` (healthz, docs, CORS, rate limit, auth/CSRF, verifikasi KTP/KTM, katalog, e-book, sirkulasi, reservasi, ulasan, daftar bacaan, dashboard, dan laporan admin).
+
+**Belum ada:** integration test dengan PostgreSQL (untuk mencakup `pg_store.go`), end-to-end test Playwright, dan workflow CI GitHub Actions.
 
 ## Deployment
 
@@ -230,6 +235,6 @@ Semua pemeriksaan hak akses dilakukan di API Go, bukan hanya dengan menyembunyik
 | Part B: Functional Design (concept, sync, site map, user flow, wireframe) | [`docs/part-b.md`](docs/part-b.md) | ✔ |
 | Tabel hak akses lengkap (C3) | [`docs/permissions.md`](docs/permissions.md) | ✔ |
 | Diagram arsitektur (C2) | [`docs/architecture.md`](docs/architecture.md) | ✔ |
-| Laporan usability test D1 dan D2, VSD revisit D3 | `docs/usability.md` | `TODO` |
+| Laporan usability test D1 dan D2, VSD revisit D3 | [`docs/usability.md`](docs/usability.md) | ✔ |
 | Log mingguan | [`docs/weekly.md`](docs/weekly.md) | ✔ |
-| Log penggunaan AI dan AI Use Report (Part E) | `docs/ai-log.md`, `docs/ai-use-report.md` | `TODO` |
+| Log penggunaan AI dan AI Use Report (Part E) | [`docs/ai-log.md`](docs/ai-log.md), [`docs/ai-use-report.md`](docs/ai-use-report.md) | ✔ |
