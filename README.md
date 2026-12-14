@@ -6,10 +6,10 @@ DLMS adalah aplikasi web perpustakaan untuk koleksi buku fisik. **Anggota** menc
 
 | Bagian | URL |
 |---|---|
-| Frontend | `https://dlms-kampus.vercel.app/` |
-| API (via proxy) | `https://dlms-kampus.vercel.app/api/v1/books` |
-| Dokumentasi API | `https://dlms-kampus.vercel.app/docs` |
-| Health check | `https://dlms-kampus.vercel.app/healthz` |
+| Frontend | `https://libverse-project.vercel.app/` |
+| Backend API | `https://dlms-kel10-api.fly.dev/` (juga tersedia via proxy `https://libverse-project.vercel.app/api/v1/`) |
+| Dokumentasi API | `https://libverse-project.vercel.app/docs` |
+| Health check | `https://dlms-kel10-api.fly.dev/healthz` |
 
 ## Anggota Tim
 
