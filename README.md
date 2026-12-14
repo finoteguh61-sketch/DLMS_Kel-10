@@ -17,10 +17,10 @@ DLMS adalah aplikasi web perpustakaan untuk koleksi buku fisik. **Anggota** menc
 
 | Nama | NIM | Peran tim | Concept yang dimiliki |
 |---|---|---|---|
-| Fino Teguh Y | 5803025003 | ` Project lead` | ` Catalog` |
-| Bendictus Rendra A.P.P | 5803025019 |  `Backend lead` | ` Reservation` |
-| Yovan Budianto T | 5803025020 | `Design lead` | ` Verification` |
-| Zagar Nasrullah | 5803025048 |  `Frontend lead` | `Circulation` |
+| Fino Teguh Y | 5803025003 | `Project lead` | `Catalog` |
+| Bendictus Rendra A.P.P | 5803025019 | `Backend lead` | `Reservation` |
+| Yovan Budianto T | 5803025020 | `Design lead` | `Verification` |
+| Zagar Nasrullah | 5803025048 | `Frontend lead` | `Circulation` |
 
 Peran tim yang tersedia: Project lead, Design lead, Backend lead, Frontend lead (backend dan frontend lead sekaligus memegang QA & DevOps). Setiap anggota memiliki minimal satu concept: Catalog, Ebook, Circulation, Reservation, Review, ReadingList, Verification, atau Identity & Session.
 
@@ -32,10 +32,10 @@ Concept dalam aplikasi ini: **Catalog, Ebook, Circulation, Reservation, Review, 
 /backend    Go REST API
   cmd/api                entry point server HTTP & background worker ExpireStaleHolds
   cmd/seed               pengisi data demo
-  internal/concepts/     satu package per concept: catalog, circulation, reservation,
+  internal/concepts/     satu package per concept + unit test: catalog, circulation, reservation,
                          review, readinglist, identity, session, verification, ebook (tidak saling import)
-  internal/syncs/        satu-satunya tempat concept digabungkan (sinkronisasi) + unit test
-  internal/api/          handler HTTP yang tipis, middleware (auth, CSRF, role, rate limit), validasi input
+  internal/syncs/        satu-satunya tempat concept digabungkan (sinkronisasi) + sync test
+  internal/api/          handler HTTP yang tipis, middleware (auth, CSRF, role, rate limit), validasi input + HTTP test
   internal/db/           koneksi PostgreSQL (pgx/v5) dan migrasi otomatis
   internal/integrations/ notifikasi log (LogNotifier)
   migrations/            migrasi goose tertanam (00001–00008)
@@ -51,9 +51,14 @@ Concept dalam aplikasi ini: **Catalog, Ebook, Circulation, Reservation, Review, 
   part-b.md, wireframes/ Part B: Functional Design & 8 ekspor wireframe lo-fi Figma
   permissions.md         tabel hak akses lengkap (C3)
   architecture.md        diagram arsitektur sistem & deployment (C2)
+  usability.md           laporan usability test D1 & D2 serta VSD revisit D3
   weekly.md              log mingguan tim
+  ai-log.md              log penggunaan AI per minggu
+  ai-use-report.md       AI Use Report (Part E)
+.github/workflows/ci.yml workflow CI GitHub Actions (Go test & build frontend)
 DESIGN.md                arah desain visual (Sunlit Folio / Midnight Studio)
 Dockerfile               image Docker backend untuk deployment cloud
+fly.toml                 konfigurasi deployment backend di Fly.io
 docker-compose.yml       menjalankan PostgreSQL, API, dan frontend sekaligus secara lokal
 ```
 
@@ -171,7 +176,7 @@ Test yang ada saat ini meliputi:
 - **Test sync** di `backend/internal/syncs/*_test.go` (`holds_test.go`, `verification_test.go`, `ebook_review_test.go`, `readinglist_test.go`, `password_reset_test.go`).
 - **HTTP handler test** di `backend/internal/api/server_test.go` (healthz, docs, CORS, rate limit, auth/CSRF, verifikasi KTP/KTM, katalog, e-book, sirkulasi, reservasi, ulasan, daftar bacaan, dashboard, dan laporan admin).
 
-**Belum ada:** integration test dengan PostgreSQL (untuk mencakup `pg_store.go`), end-to-end test Playwright, dan workflow CI GitHub Actions.
+**Belum ada:** integration test dengan PostgreSQL (untuk mencakup `pg_store.go`) dan end-to-end test Playwright. Workflow CI GitHub Actions tersedia di [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ## Deployment
 

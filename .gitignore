@@ -19,6 +19,7 @@ out/
 dist/
 build/
 coverage/
+*.out
 
 # Archives & AI agent workspace
 *.zip
